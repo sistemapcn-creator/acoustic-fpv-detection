@@ -5,12 +5,12 @@
 @page { size: A4; margin: 20mm 19mm; }
 body { font-family: Georgia, "Times New Roman", serif; font-size: 10.6pt; line-height: 1.42; color: #111; max-width: 172mm; margin: 0 auto; }
 h1 { font-size: 18pt; line-height: 1.2; text-align: center; margin: 0 0 6pt; }
-.autor { text-align: center; color: #333; margin-bottom: 12pt; }
+.author { text-align: center; color: #333; margin-bottom: 12pt; }
 h2 { font-size: 12.5pt; margin: 15pt 0 4pt; break-after: avoid; }
 h3 { font-size: 11pt; margin: 10pt 0 3pt; break-after: avoid; }
 p { margin: 0 0 6pt; text-align: justify; }
-.resumen { border: 1px solid #bbb; padding: 8pt 10pt; margin: 8pt 0 10pt; font-size: 10pt; text-align: justify; }
-.aviso { background: #f4efe2; border-left: 3px solid #c96a12; padding: 6pt 9pt; font-size: 9.6pt; margin: 8pt 0; }
+.abstract { border: 1px solid #bbb; padding: 8pt 10pt; margin: 8pt 0 10pt; font-size: 10pt; text-align: justify; }
+.notice { background: #f4efe2; border-left: 3px solid #c96a12; padding: 6pt 9pt; font-size: 9.6pt; margin: 8pt 0; }
 figure { margin: 9pt 0; break-inside: avoid; }
 figcaption { font-size: 9.3pt; color: #333; margin-top: 3pt; }
 table { border-collapse: collapse; width: 100%; font-size: 9.4pt; margin: 6pt 0 3pt; font-family: Arial, sans-serif; }
@@ -18,13 +18,13 @@ th, td { border-bottom: 1px solid #ccc; padding: 2.5pt 5pt; text-align: left; }
 th { border-bottom: 1.5px solid #333; }
 .formula { text-align: center; font-style: italic; margin: 6pt 0; }
 ol.refs li { font-size: 9.4pt; margin-bottom: 3pt; word-break: break-word; }
-.pie { font-size: 9.3pt; color: #333; }
+.foot { font-size: 9.3pt; color: #333; }
 </style></head><body>
 
 <h1>Acoustic detection of FPV drones using harmonic contrast and a low-cost stake network: prototype and preliminary evaluation</h1>
-<div class="autor">Lucio Ricardo Rojas Vera · Technical draft, December 2026</div>
+<div class="author">Lucio Ricardo Rojas Vera · Technical draft, December 2026</div>
 
-<div class="resumen"><b>Abstract.</b> FPV attack drones, especially fibre-optic guided ones, cannot be detected or
+<div class="abstract"><b>Abstract.</b> FPV attack drones, especially fibre-optic guided ones, cannot be detected or
 defeated by radio, but they still make noise. This work presents a simple acoustic detector, with no machine learning,
 that recognises the harmonic “comb” of the motors by comparing each harmonic with the valleys around it, and proposes
 deploying it as a network of microphone stakes linked by LoRa radio around the position to be protected. On synthetic
@@ -36,7 +36,7 @@ average 16.3 s before the drone arrived, compared with 4.2 s for a single detect
 the centre (3.9 times longer). The results are preliminary: varied real recordings and field tests are still
 missing.</div>
 
-<div class="aviso"><b>Scope of this document.</b> This is a technical draft, not a peer-reviewed article. Every figure
+<div class="notice"><b>Scope of this document.</b> This is a technical draft, not a peer-reviewed article. Every figure
 comes from running the code described here; validation relies on synthetic audio, a single real recording and a
 simulation of the network. No physical stake has been built or tested yet.</div>
 
@@ -178,10 +178,9 @@ what this work contributes is a minimal, cheap and reproducible version whose re
 in the field.</p>
 
 <h2>Code availability</h2>
-<p class="pie">The detector (<code>detector.py</code>), the network simulation (<code>red_estacas.py</code>) and the
+<p class="foot">The detector (<code>detector.py</code>), the network simulation (<code>stake_network.py</code>) and the
 programs that generate the measurements and this document (<code>paper/run_experiments.py</code>,
-<code>paper/build_paper.py</code>) accompany the document. Every figure can be reproduced by running them. Identifiers
-and comments in the code are in Spanish.</p>
+<code>paper/build_paper.py</code>) accompany the document. Every figure can be reproduced by running them.</p>
 
 <h2>References</h2>
 <ol class="refs">
@@ -203,6 +202,6 @@ art. 25. https://www.mdpi.com/2504-446X/10/1/25</li>
 <li>“Acoustic Drone Detection Sensor Network”, Embry-Riddle Aeronautical University.
 https://core.ac.uk/outputs/651410979</li>
 </ol>
-<p class="pie">Note: references 2 to 9 were located through an internet search in December 2026 and are cited from
+<p class="foot">Note: references 2 to 9 were located through an internet search in December 2026 and are cited from
 their summaries; they should be read in full and the data checked before any formal publication.</p>
 </body></html>

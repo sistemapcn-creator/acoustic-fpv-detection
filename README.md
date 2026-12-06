@@ -14,13 +14,11 @@ Author: Lucio Ricardo Rojas Vera
 | File | What it is |
 |---|---|
 | `detector.py` | Acoustic detector (harmonic contrast, tracking, trend, and bearing with 4 microphones) |
-| `red_estacas.py` | Stake-network simulation |
+| `stake_network.py` | Stake-network simulation |
 | `paper/paper-acoustic-fpv-detection.pdf` | The paper |
-| `paper/run_experiments.py` | Runs the paper's measurements and writes `resultados.json` |
-| `paper/build_paper.py` | Builds `paper.html` from `resultados.json` |
+| `paper/run_experiments.py` | Runs the paper's measurements and writes `results.json` |
+| `paper/build_paper.py` | Builds `paper.html` from `results.json` |
 | `video/stake-network-usage.mp4` | Animation showing how the network is used |
-
-Identifiers, comments and program messages in the code are in Spanish.
 
 ## Usage
 
@@ -30,9 +28,9 @@ Requires Python 3.10 or later.
 pip install numpy scipy sounddevice soundcard
 python detector.py demo              # test with synthetic sounds
 python detector.py mic               # listen through the microphone
-python detector.py sistema           # listen to what the PC is playing (Windows)
+python detector.py system            # listen to what the PC is playing (Windows)
 python detector.py wav recording.wav # analyse a file
-python red_estacas.py                # simulate the stake network
+python stake_network.py             # simulate the stake network
 ```
 
 ## Main results (simulation)
@@ -43,3 +41,7 @@ python red_estacas.py                # simulate the stake network
 
 The limitations are detailed in the paper. The real recording used in section 5.3 is not included in
 the repository; without it, `run_experiments.py` skips that part.
+
+## License
+
+MIT. See `LICENSE`.

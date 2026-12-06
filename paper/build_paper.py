@@ -1,4 +1,4 @@
-"""Builds paper.html from resultados.json (every figure comes from the measurements).
+"""Builds paper.html from results.json (every figure comes from the measurements).
 
 Usage (from the repository root):  python paper/build_paper.py
 """
@@ -8,11 +8,11 @@ import sys
 
 import numpy as np
 
-AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(AQUI))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
 import detector as d  # noqa: E402
 
-AZUL, NARANJA, GRIS, ROJO = "#1f5fa8", "#c96a12", "#666", "#b3261e"
+BLUE, ORANGE, GREY, RED = "#1f5fa8", "#c96a12", "#666", "#b3261e"
 
 
 def n(x, dec=1):
@@ -20,7 +20,7 @@ def n(x, dec=1):
     return f"{x:.{dec}f}"
 
 
-def ejes(w, h, m, xs, ys, xlab, ylab, fx, fy):
+def axes(w, h, m, xs, ys, xlab, ylab, fx, fy):
     """Frame, grid and labels of a chart. fx/fy map data -> pixel."""
     o = [f'<rect x="{m[0]}" y="{m[1]}" width="{w - m[0] - m[2]}" height="{h - m[1] - m[3]}" fill="none" stroke="#999"/>']
     for v in xs:
@@ -34,34 +34,34 @@ def ejes(w, h, m, xs, ys, xlab, ylab, fx, fy):
     return o
 
 
-def svg(w, h, cuerpo):
+def svg(w, h, body):
     return (f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" '
-            f'font-size="11" fill="#222">{"".join(cuerpo)}</svg>')
+            f'font-size="11" fill="#222">{"".join(body)}</svg>')
 
 
-def fig_sistema():
+def fig_system():
     cx, cy, r = 190, 150, 110
     o = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#bbb" stroke-dasharray="3 5"/>']
     for k in range(16):
         a = np.radians(k * 22.5)
         x, y = cx + r * np.cos(a), cy - r * np.sin(a)
-        alerta = k in (1, 2)
-        if alerta:
-            o.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{cx}" y2="{cy}" stroke="{NARANJA}" stroke-dasharray="4 4"/>')
-        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{ROJO if alerta else NARANJA}"/>')
+        alert = k in (1, 2)
+        if alert:
+            o.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{cx}" y2="{cy}" stroke="{ORANGE}" stroke-dasharray="4 4"/>')
+        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{RED if alert else ORANGE}"/>')
     c30, s30 = np.cos(np.radians(30)), np.sin(np.radians(30))
     dx, dy = cx + 168 * c30, cy - 168 * s30
-    o += [f'<defs><marker id="fl" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="{ROJO}"/></marker></defs>',
+    o += [f'<defs><marker id="fl" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="{RED}"/></marker></defs>',
           f'<rect x="{cx - 11}" y="{cy - 10}" width="22" height="20" rx="3" fill="#ddd" stroke="#555"/>',
-          f'<line x1="{dx:.1f}" y1="{dy:.1f}" x2="{cx + 128 * c30:.1f}" y2="{cy - 128 * s30:.1f}" stroke="{ROJO}" stroke-width="1.5" marker-end="url(#fl)"/>',
-          f'<text x="{dx + 6:.1f}" y="{dy - 4:.1f}" fill="{ROJO}">drone</text>',
+          f'<line x1="{dx:.1f}" y1="{dy:.1f}" x2="{cx + 128 * c30:.1f}" y2="{cy - 128 * s30:.1f}" stroke="{RED}" stroke-width="1.5" marker-end="url(#fl)"/>',
+          f'<text x="{dx + 6:.1f}" y="{dy - 4:.1f}" fill="{RED}">drone</text>',
           f'<text x="{cx}" y="{cy + 26}" text-anchor="middle">central receiver</text>',
           f'<text x="{cx}" y="{cy + r + 24}" text-anchor="middle">16 stakes, 400 m ring</text>']
     # one stake in detail
     o += ['<line x1="420" y1="255" x2="640" y2="255" stroke="#999"/>',
           '<path d="M467 150 L473 150 L472 262 L470 278 L468 262 Z" fill="#888"/>',
           '<rect x="452" y="105" width="36" height="48" rx="4" fill="#eee" stroke="#555"/>',
-          f'<circle cx="470" cy="122" r="8" fill="none" stroke="{NARANJA}" stroke-width="2"/>',
+          f'<circle cx="470" cy="122" r="8" fill="none" stroke="{ORANGE}" stroke-width="2"/>',
           '<line x1="482" y1="105" x2="482" y2="70" stroke="#333" stroke-width="2"/>',
           '<rect x="457" y="138" width="26" height="9" fill="#9bb4c9"/>',
           '<path d="M480 122 H520 M484 78 H520 M485 143 H520" stroke="#999"/>',
@@ -71,111 +71,111 @@ def fig_sistema():
     return svg(680, 305, o)
 
 
-def fig_espectro(real):
+def fig_spectrum(real):
     w, h, m = 680, 250, (46, 12, 14, 38)
-    db = np.array(real["espectro"])
-    f = np.arange(len(db)) * real["hz_por_bin"]
+    db = np.array(real["spectrum"])
+    f = np.arange(len(db)) * real["hz_per_bin"]
     lo, hi = float(np.floor(db.min() / 10) * 10), float(np.ceil(db.max() / 10) * 10)
     fx = lambda v: m[0] + (w - m[0] - m[2]) * v / 4000
     fy = lambda v: h - m[3] - (h - m[1] - m[3]) * (v - lo) / (hi - lo)
-    o = ejes(w, h, m, range(0, 4001, 500), np.arange(lo, hi + 1, 10), "Frequency (Hz)", "Level (dB)", fx, fy)
-    for k in range(1, d.ARMONICOS + 1):
+    o = axes(w, h, m, range(0, 4001, 500), np.arange(lo, hi + 1, 10), "Frequency (Hz)", "Level (dB)", fx, fy)
+    for k in range(1, d.HARMONICS + 1):
         x = fx(k * real["f0"])
         if k * real["f0"] < 4000:
-            o.append(f'<line x1="{x:.1f}" y1="{m[1]}" x2="{x:.1f}" y2="{h - m[3]}" stroke="{NARANJA}" stroke-dasharray="4 3"/>'
-                     f'<text x="{x + 3:.1f}" y="{m[1] + 12}" fill="{NARANJA}">{k}·f0</text>')
+            o.append(f'<line x1="{x:.1f}" y1="{m[1]}" x2="{x:.1f}" y2="{h - m[3]}" stroke="{ORANGE}" stroke-dasharray="4 3"/>'
+                     f'<text x="{x + 3:.1f}" y="{m[1] + 12}" fill="{ORANGE}">{k}·f0</text>')
     pts = " ".join(f"{fx(a):.1f},{fy(b):.1f}" for a, b in zip(f, db))
-    o.append(f'<polyline points="{pts}" fill="none" stroke="{AZUL}" stroke-width="1.3"/>')
+    o.append(f'<polyline points="{pts}" fill="none" stroke="{BLUE}" stroke-width="1.3"/>')
     return svg(w, h, o)
 
 
-def fig_snr(curva):
+def fig_snr(curve):
     w, h, m = 680, 250, (46, 12, 14, 38)
     fx = lambda v: m[0] + (w - m[0] - m[2]) * (v + 15) / 25
     fy = lambda v: h - m[3] - (h - m[1] - m[3]) * v / 100
-    o = ejes(w, h, m, [-15, -10, -5, 0, 5, 10], [0, 25, 50, 75, 100], "Signal-to-noise ratio (dB)",
+    o = axes(w, h, m, [-15, -10, -5, 0, 5, 10], [0, 25, 50, 75, 100], "Signal-to-noise ratio (dB)",
              "Windows in alarm (%)", fx, fy)
-    for clave, color, guion in (("aislada", GRIS, ' stroke-dasharray="6 4"'), ("seguimiento", AZUL, "")):
-        pts = " ".join(f"{fx(c['snr']):.1f},{fy(100 * c[clave]):.1f}" for c in curva)
-        o.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2"{guion}/>')
-        o += [f'<circle cx="{fx(c["snr"]):.1f}" cy="{fy(100 * c[clave]):.1f}" r="3" fill="{color}"/>' for c in curva]
-    o.append(f'<text x="{fx(-8.6):.1f}" y="{fy(62):.1f}" fill="{AZUL}" text-anchor="end">with tracking and integration</text>')
-    o.append(f'<text x="{fx(-3.3):.1f}" y="{fy(40):.1f}" fill="{GRIS}">isolated windows only</text>')
+    for key, color, dash in (("isolated", GREY, ' stroke-dasharray="6 4"'), ("tracking", BLUE, "")):
+        pts = " ".join(f"{fx(c['snr']):.1f},{fy(100 * c[key]):.1f}" for c in curve)
+        o.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2"{dash}/>')
+        o += [f'<circle cx="{fx(c["snr"]):.1f}" cy="{fy(100 * c[key]):.1f}" r="3" fill="{color}"/>' for c in curve]
+    o.append(f'<text x="{fx(-8.6):.1f}" y="{fy(62):.1f}" fill="{BLUE}" text-anchor="end">with tracking and integration</text>')
+    o.append(f'<text x="{fx(-3.3):.1f}" y="{fy(40):.1f}" fill="{GREY}">isolated windows only</text>')
     return svg(w, h, o)
 
 
-def fig_red(por_vel):
+def fig_network(by_speed):
     w, h, m = 680, 240, (46, 16, 14, 38)
-    tope = float(5 * np.ceil((max(v["red"] for v in por_vel.values()) + 1) / 5))
-    fy = lambda v: h - m[3] - (h - m[1] - m[3]) * v / tope
-    o = ejes(w, h, m, [], np.arange(0, tope + 1, 5), "Drone speed (m/s)", "Warning before arrival (s)",
+    top = float(5 * np.ceil((max(v["network"] for v in by_speed.values()) + 1) / 5))
+    fy = lambda v: h - m[3] - (h - m[1] - m[3]) * v / top
+    o = axes(w, h, m, [], np.arange(0, top + 1, 5), "Drone speed (m/s)", "Warning before arrival (s)",
              lambda v: 0, fy)
-    paso = (w - m[0] - m[2] - 150) / len(por_vel)
-    for i, (vel, v) in enumerate(por_vel.items()):
-        x0 = m[0] + paso * i + paso / 2
-        for dx, clave, color in ((-52, "red", AZUL), (4, "centro", GRIS)):
-            o.append(f'<rect x="{x0 + dx:.1f}" y="{fy(v[clave]):.1f}" width="48" height="{h - m[3] - fy(v[clave]):.1f}" fill="{color}"/>'
-                     f'<text x="{x0 + dx + 24:.1f}" y="{fy(v[clave]) - 4:.1f}" text-anchor="middle">{n(v[clave])}</text>')
-        o.append(f'<text x="{x0:.1f}" y="{h - m[3] + 16}" text-anchor="middle">{vel:g}</text>')
-    o.append(f'<rect x="{w - 150}" y="26" width="12" height="12" fill="{AZUL}"/><text x="{w - 132}" y="36">stake network</text>')
-    o.append(f'<rect x="{w - 150}" y="46" width="12" height="12" fill="{GRIS}"/><text x="{w - 132}" y="56">one central detector</text>')
+    step = (w - m[0] - m[2] - 150) / len(by_speed)
+    for i, (speed, v) in enumerate(by_speed.items()):
+        x0 = m[0] + step * i + step / 2
+        for dx, key, color in ((-52, "network", BLUE), (4, "centre", GREY)):
+            o.append(f'<rect x="{x0 + dx:.1f}" y="{fy(v[key]):.1f}" width="48" height="{h - m[3] - fy(v[key]):.1f}" fill="{color}"/>'
+                     f'<text x="{x0 + dx + 24:.1f}" y="{fy(v[key]) - 4:.1f}" text-anchor="middle">{n(v[key])}</text>')
+        o.append(f'<text x="{x0:.1f}" y="{h - m[3] + 16}" text-anchor="middle">{speed:g}</text>')
+    o.append(f'<rect x="{w - 150}" y="26" width="12" height="12" fill="{BLUE}"/><text x="{w - 132}" y="36">stake network</text>')
+    o.append(f'<rect x="{w - 150}" y="46" width="12" height="12" fill="{GREY}"/><text x="{w - 132}" y="56">one central detector</text>')
     return svg(w, h, o)
 
 
-def tabla(cab, filas):
-    th = "".join(f"<th>{c}</th>" for c in cab)
-    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in f) + "</tr>" for f in filas)
+def table(head, rows):
+    th = "".join(f"<th>{c}</th>" for c in head)
+    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in f) + "</tr>" for f in rows)
     return f"<table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>"
 
 
 def main():
-    with open(os.path.join(AQUI, "resultados.json"), encoding="utf-8") as fh:
+    with open(os.path.join(HERE, "results.json"), encoding="utf-8") as fh:
         R = json.load(fh)
-    curva, falsas, real, rumbo, red = R["curva_snr"], R["falsas"], R["real"], R["rumbo"], R["red"]
+    curve, false, real, bearing, network = R["snr_curve"], R["false_alarms"], R["real"], R["bearing"], R["network"]
 
-    def umbral(clave):  # lowest SNR with at least 90 % of windows in alarm
-        return min(c["snr"] for c in curva if c[clave] >= 0.9)
+    def threshold(key):  # lowest SNR with at least 90 % of windows in alarm
+        return min(c["snr"] for c in curve if c[key] >= 0.9)
 
     def db(v):  # dB value with a proper minus sign
         return n(v, 1).replace("-", "−")
 
-    techo = 100 * max(c["seguimiento"] for c in curva)
-    seg_real = (real["ventanas"] - 1) * d.HOP / d.SR + d.FRAME / d.SR
-    tot_f = sum(v["alarmas"] for v in falsas.values())
-    tot_v = sum(v["ventanas"] for v in falsas.values())
-    err = [r["error"] for r in rumbo]
-    por_vel = {}
-    for vel in sorted({r["velocidad"] for r in red}):
-        g = [r for r in red if r["velocidad"] == vel]
-        por_vel[vel] = {"red": float(np.mean([r["aviso_red"] for r in g])),
-                        "centro": float(np.mean([r["aviso_centro"] for r in g]))}
-    avisos = [r["aviso_red"] for r in red]
-    centros = [r["aviso_centro"] for r in red]
-    errs = [r["error_rumbo"] for r in red]
-    ganancia = np.mean(avisos) / np.mean(centros)
+    ceiling = 100 * max(c["tracking"] for c in curve)
+    real_sec = (real["windows"] - 1) * d.HOP / d.SR + d.FRAME / d.SR
+    tot_f = sum(v["alarms"] for v in false.values())
+    tot_v = sum(v["windows"] for v in false.values())
+    err = [r["error"] for r in bearing]
+    by_speed = {}
+    for speed in sorted({r["speed"] for r in network}):
+        g = [r for r in network if r["speed"] == speed]
+        by_speed[speed] = {"network": float(np.mean([r["network_warning"] for r in g])),
+                        "centre": float(np.mean([r["central_warning"] for r in g]))}
+    warnings = [r["network_warning"] for r in network]
+    centrals = [r["central_warning"] for r in network]
+    errs = [r["bearing_error"] for r in network]
+    gain = np.mean(warnings) / np.mean(centrals)
 
-    params = tabla(["Parameter", "Value"], [
+    params = table(["Parameter", "Value"], [
         ["Sampling rate", f"{d.SR} Hz"],
         ["Analysis window / hop", f"{n(d.FRAME / d.SR, 2)} s / {n(d.HOP / d.SR, 2)} s"],
         ["FFT size", f"{d.NFFT} points ({n(d.SR / d.NFFT, 1)} Hz per bin)"],
-        ["Fundamental (f0) search range", f"{d.F0_BUSCA[0]:g}–{d.F0_BUSCA[1]:g} Hz, {len(d._F0S)} candidates"],
-        ["Harmonics evaluated", str(d.ARMONICOS)],
-        ["Minimum mean contrast", f"{n(d.PUNTOS_MIN, 1)} dB"],
-        ["Clear harmonics required", f"{d.FUERTES_MIN} above {n(d.FUERTE_DB, 1)} dB"],
-        ["Minimum fundamental for “drone”", f"{d.F0_DRON:g} Hz"],
-        ["Voting", f"{d.VOTOS[0]} of the last {d.VOTOS[1]} windows"],
-        ["Threshold with tracking / with integration", f"{n(d.PUNTOS_SEGUIR, 1)} dB / {n(d.PUNTOS_LARGO, 1)} dB"],
-        ["Maximum f0 jump between windows", f"{round(100 * d.SALTO_F0)} %"],
+        ["Fundamental (f0) search range", f"{d.F0_SEARCH[0]:g}–{d.F0_SEARCH[1]:g} Hz, {len(d._F0S)} candidates"],
+        ["Harmonics evaluated", str(d.HARMONICS)],
+        ["Minimum mean contrast", f"{n(d.SCORE_MIN, 1)} dB"],
+        ["Clear harmonics required", f"{d.STRONG_MIN} above {n(d.STRONG_DB, 1)} dB"],
+        ["Minimum fundamental for “drone”", f"{d.F0_DRONE:g} Hz"],
+        ["Voting", f"{d.VOTES[0]} of the last {d.VOTES[1]} windows"],
+        ["Threshold with tracking / with integration", f"{n(d.SCORE_TRACK, 1)} dB / {n(d.SCORE_LONG, 1)} dB"],
+        ["Maximum f0 jump between windows", f"{round(100 * d.F0_JUMP)} %"],
     ])
-    t_falsas = tabla(["Sound", "Conditions", "Windows", "False alarms"], [
-        ["Background noise", "10 minutes", falsas["ruido"]["ventanas"], falsas["ruido"]["alarmas"]],
-        ["Synthetic voice (f0 ≈ 170 Hz)", "SNR 40, 20 and 0 dB", falsas["voz"]["ventanas"], falsas["voz"]["alarmas"]],
-        ["Synthetic motorcycle engine (f0 ≈ 95 Hz)", "SNR 40, 20 and 0 dB", falsas["moto"]["ventanas"], falsas["moto"]["alarmas"]],
-        ["Pure 1 kHz tone", "SNR 40, 20 and 0 dB", falsas["tono"]["ventanas"], falsas["tono"]["alarmas"]],
+    t_false = table(["Sound", "Conditions", "Windows", "False alarms"], [
+        ["Background noise", "10 minutes", false["noise"]["windows"], false["noise"]["alarms"]],
+        ["Synthetic voice (f0 ≈ 170 Hz)", "SNR 40, 20 and 0 dB", false["voice"]["windows"], false["voice"]["alarms"]],
+        ["Synthetic motorcycle engine (f0 ≈ 95 Hz)", "SNR 40, 20 and 0 dB", false["motorcycle"]["windows"], false["motorcycle"]["alarms"]],
+        ["Pure 1 kHz tone", "SNR 40, 20 and 0 dB", false["tone"]["windows"], false["tone"]["alarms"]],
     ])
-    t_red = tabla(["Speed (m/s)", "True bearing (°)", "Network warning (s)", "Central warning (s)", "Bearing error (°)", "Stakes that alerted"], [
-        [f"{r['velocidad']:g}", f"{r['rumbo']:g}", n(r["aviso_red"]), n(r["aviso_centro"]),
-         n(r["error_rumbo"]), len(r["estacas"])] for r in red])
+    t_network = table(["Speed (m/s)", "True bearing (°)", "Network warning (s)", "Central warning (s)", "Bearing error (°)", "Stakes that alerted"], [
+        [f"{r['speed']:g}", f"{r['bearing']:g}", n(r["network_warning"]), n(r["central_warning"]),
+         n(r["bearing_error"]), len(r["stakes"])] for r in network])
 
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -184,12 +184,12 @@ def main():
 @page {{ size: A4; margin: 20mm 19mm; }}
 body {{ font-family: Georgia, "Times New Roman", serif; font-size: 10.6pt; line-height: 1.42; color: #111; max-width: 172mm; margin: 0 auto; }}
 h1 {{ font-size: 18pt; line-height: 1.2; text-align: center; margin: 0 0 6pt; }}
-.autor {{ text-align: center; color: #333; margin-bottom: 12pt; }}
+.author {{ text-align: center; color: #333; margin-bottom: 12pt; }}
 h2 {{ font-size: 12.5pt; margin: 15pt 0 4pt; break-after: avoid; }}
 h3 {{ font-size: 11pt; margin: 10pt 0 3pt; break-after: avoid; }}
 p {{ margin: 0 0 6pt; text-align: justify; }}
-.resumen {{ border: 1px solid #bbb; padding: 8pt 10pt; margin: 8pt 0 10pt; font-size: 10pt; text-align: justify; }}
-.aviso {{ background: #f4efe2; border-left: 3px solid {NARANJA}; padding: 6pt 9pt; font-size: 9.6pt; margin: 8pt 0; }}
+.abstract {{ border: 1px solid #bbb; padding: 8pt 10pt; margin: 8pt 0 10pt; font-size: 10pt; text-align: justify; }}
+.notice {{ background: #f4efe2; border-left: 3px solid {ORANGE}; padding: 6pt 9pt; font-size: 9.6pt; margin: 8pt 0; }}
 figure {{ margin: 9pt 0; break-inside: avoid; }}
 figcaption {{ font-size: 9.3pt; color: #333; margin-top: 3pt; }}
 table {{ border-collapse: collapse; width: 100%; font-size: 9.4pt; margin: 6pt 0 3pt; font-family: Arial, sans-serif; }}
@@ -197,25 +197,25 @@ th, td {{ border-bottom: 1px solid #ccc; padding: 2.5pt 5pt; text-align: left; }
 th {{ border-bottom: 1.5px solid #333; }}
 .formula {{ text-align: center; font-style: italic; margin: 6pt 0; }}
 ol.refs li {{ font-size: 9.4pt; margin-bottom: 3pt; word-break: break-word; }}
-.pie {{ font-size: 9.3pt; color: #333; }}
+.foot {{ font-size: 9.3pt; color: #333; }}
 </style></head><body>
 
 <h1>Acoustic detection of FPV drones using harmonic contrast and a low-cost stake network: prototype and preliminary evaluation</h1>
-<div class="autor">Lucio Ricardo Rojas Vera · Technical draft, December 2026</div>
+<div class="author">Lucio Ricardo Rojas Vera · Technical draft, December 2026</div>
 
-<div class="resumen"><b>Abstract.</b> FPV attack drones, especially fibre-optic guided ones, cannot be detected or
+<div class="abstract"><b>Abstract.</b> FPV attack drones, especially fibre-optic guided ones, cannot be detected or
 defeated by radio, but they still make noise. This work presents a simple acoustic detector, with no machine learning,
 that recognises the harmonic “comb” of the motors by comparing each harmonic with the valleys around it, and proposes
 deploying it as a network of microphone stakes linked by LoRa radio around the position to be protected. On synthetic
 audio the detector keeps the alarm on in more than 90 % of the windows down to a signal-to-noise ratio of
-{db(umbral("seguimiento"))} dB and produced no false alarms in {tot_v} windows of noise, voice, motorcycle engine and
-pure tone. On a real {n(seg_real, 0)} s recording it raised the alarm in {real["alarmas"]} of {real["ventanas"]}
-windows, with the first warning at {n(real["primer_aviso"])} s. In simulation, a ring of 16 stakes at 400 m warned on
-average {n(np.mean(avisos))} s before the drone arrived, compared with {n(np.mean(centros))} s for a single detector at
-the centre ({n(ganancia)} times longer). The results are preliminary: varied real recordings and field tests are still
+{db(threshold("tracking"))} dB and produced no false alarms in {tot_v} windows of noise, voice, motorcycle engine and
+pure tone. On a real {n(real_sec, 0)} s recording it raised the alarm in {real["alarms"]} of {real["windows"]}
+windows, with the first warning at {n(real["first_alert"])} s. In simulation, a ring of 16 stakes at 400 m warned on
+average {n(np.mean(warnings))} s before the drone arrived, compared with {n(np.mean(centrals))} s for a single detector at
+the centre ({n(gain)} times longer). The results are preliminary: varied real recordings and field tests are still
 missing.</div>
 
-<div class="aviso"><b>Scope of this document.</b> This is a technical draft, not a peer-reviewed article. Every figure
+<div class="notice"><b>Scope of this document.</b> This is a technical draft, not a peer-reviewed article. Every figure
 comes from running the code described here; validation relies on synthetic audio, a single real recording and a
 simulation of the network. No physical stake has been built or tested yet.</div>
 
@@ -255,7 +255,7 @@ battery. It analyses the sound itself and stays radio-silent until it detects a 
 20 bytes with its identifier, the harmonic level and the trend (whether the sound is rising or falling). The
 <b>central receiver</b> collects the alerts, ideally requires confirmation from a second stake, and presents the alert
 and the approximate direction of arrival.</p>
-<figure>{fig_sistema()}<figcaption><b>Figure 1.</b> Simulated layout: ring of stakes around the position and detail of
+<figure>{fig_system()}<figcaption><b>Figure 1.</b> Simulated layout: ring of stakes around the position and detail of
 one stake. The stakes in red are the first to hear a drone arriving from 30°.</figcaption></figure>
 <p>Processing at the stake and transmitting only events has three advantages: radio power consumption is minimal, the
 message fits in a fast LoRa frame, and the stake hardly ever transmits, which makes it harder to locate. As a
@@ -271,21 +271,21 @@ halfway to the neighbouring harmonics:</p>
 <p class="formula">C(f0) = (1/K) · Σ<sub>k=1..K</sub> [ P(k·f0) − ½ ( V(k·f0 − f0/2) + V(k·f0 + f0/2) ) ]</p>
 <p>where P is the maximum of the spectrum (in dB) in a ±3 % band around the harmonic and V is the mean of the spectrum
 in a band of ±10 % of f0 around each valley. The f0 with the highest contrast is selected and the window is considered
-“drone” if the mean contrast reaches {n(d.PUNTOS_MIN, 0)} dB, at least {d.FUERTES_MIN} harmonics exceed
-{n(d.FUERTE_DB, 0)} dB and f0 is {d.F0_DRON:g} Hz or higher. Comparing with the valleys, rather than with a global
-noise level, makes the measure independent of volume and of the shape of the background noise. The {d.F0_DRON:g} Hz
+“drone” if the mean contrast reaches {n(d.SCORE_MIN, 0)} dB, at least {d.STRONG_MIN} harmonics exceed
+{n(d.STRONG_DB, 0)} dB and f0 is {d.F0_DRONE:g} Hz or higher. Comparing with the valleys, rather than with a global
+noise level, makes the measure independent of volume and of the shape of the background noise. The {d.F0_DRONE:g} Hz
 limit rejects voice and vehicle engines, whose fundamentals are much lower; requiring several harmonics rejects pure
 tones.</p>
-<figure>{fig_espectro(real)}<figcaption><b>Figure 2.</b> Spectrum of one window of the real recording. The dashed lines
+<figure>{fig_spectrum(real)}<figcaption><b>Figure 2.</b> Spectrum of one window of the real recording. The dashed lines
 mark the estimated fundamental (f0 = {n(real["f0"], 0)} Hz) and its harmonics; the mean contrast of this window is
-{n(real["puntos"])} dB.</figcaption></figure>
+{n(real["score"])} dB.</figcaption></figure>
 <h3>4.2. Tracking, integration and trend</h3>
-<p>An isolated window fails with distant drones. The detector adds three supports: a vote ({d.VOTOS[0]} of
-{d.VOTOS[1]} windows) so as not to react to a momentary noise; <b>tracking</b>, which, once the fundamental has been
-located, accepts a lower threshold ({n(d.PUNTOS_SEGUIR, 1)} dB) if the new f0 is within {round(100 * d.SALTO_F0)} % of
+<p>An isolated window fails with distant drones. The detector adds three supports: a vote ({d.VOTES[0]} of
+{d.VOTES[1]} windows) so as not to react to a momentary noise; <b>tracking</b>, which, once the fundamental has been
+located, accepts a lower threshold ({n(d.SCORE_TRACK, 1)} dB) if the new f0 is within {round(100 * d.F0_JUMP)} % of
 the previous one; and <b>integration</b>, which repeats the test on the average of the last three spectra. In addition,
 a straight line is fitted to the harmonic level over the last few seconds: if it rises by more than
-{n(d.TENDENCIA_DB, 1)} dB/s the detector reports “approaching”.</p>
+{n(d.TREND_DB, 1)} dB/s the detector reports “approaching”.</p>
 <figure>{params}<figcaption><b>Table 1.</b> Detector parameters as set in the code.</figcaption></figure>
 
 <h2>5. Evaluation</h2>
@@ -293,23 +293,23 @@ a straight line is fitted to the harmonic level over the last few seconds: if it
 <p>The sound of a synthetic drone was generated (four motors with fundamentals close to 600 Hz and eight harmonics
 each) and mixed with background noise at different signal-to-noise ratios (SNR), three 10 s repetitions per point.
 Figure 3 compares the use of isolated windows with the full detector. The full detector keeps at least 90 % of the
-windows in alarm down to {db(umbral("seguimiento"))} dB; with isolated windows that level is only reached from
-{db(umbral("aislada"))} dB upwards. The maximum ({n(techo, 0)} %) does not reach 100 % because the vote needs the first
+windows in alarm down to {db(threshold("tracking"))} dB; with isolated windows that level is only reached from
+{db(threshold("isolated"))} dB upwards. The maximum ({n(ceiling, 0)} %) does not reach 100 % because the vote needs the first
 windows to confirm: the first warning takes about 1 s.</p>
-<figure>{fig_snr(curva)}<figcaption><b>Figure 3.</b> Percentage of windows in alarm as a function of signal-to-noise
+<figure>{fig_snr(curve)}<figcaption><b>Figure 3.</b> Percentage of windows in alarm as a function of signal-to-noise
 ratio, with synthetic audio.</figcaption></figure>
 <h3>5.2. False alarms</h3>
 <p>Sounds that are not drones were tested (Table 2). In total, {tot_f} false alarms in {tot_v} windows. It must be
 stressed that the voice and the motorcycle are synthetic, and that music, sirens, chainsaws and brush cutters have not
 been tested; these are the most likely candidates to confuse the method.</p>
-<figure>{t_falsas}<figcaption><b>Table 2.</b> False alarms with non-drone sounds.</figcaption></figure>
+<figure>{t_false}<figcaption><b>Table 2.</b> False alarms with non-drone sounds.</figcaption></figure>
 <h3>5.3. Real recording</h3>
-<p>The only real signal available is a {n(seg_real, 0)} s recording of the sound of an FPV drone, captured from the
-audio output of a computer. The detector raised the alarm in {real["alarmas"]} of {real["ventanas"]} windows
-({n(100 * real["alarmas"] / real["ventanas"], 0)} %), with the first warning at {n(real["primer_aviso"])} s. This
+<p>The only real signal available is a {n(real_sec, 0)} s recording of the sound of an FPV drone, captured from the
+audio output of a computer. The detector raised the alarm in {real["alarms"]} of {real["windows"]} windows
+({n(100 * real["alarms"] / real["windows"], 0)} %), with the first warning at {n(real["first_alert"])} s. This
 confirms that the method works with a real motor, but it does not allow detection rates to be estimated.</p>
 <h3>5.4. Bearing with four microphones</h3>
-<p>With four simulated microphones in a cross, {round(100 * d.RADIO_MIC)} cm from the centre, and an SNR of +5 dB, the
+<p>With four simulated microphones in a cross, {round(100 * d.MIC_RADIUS)} cm from the centre, and an SNR of +5 dB, the
 bearing error over {len(err)} directions was {n(np.mean(err), 2)}° on average and {n(max(err), 2)}° at most. The
 simulation is ideal (no wind, no reflections and perfectly placed microphones), so the real error will be larger.</p>
 <h3>5.5. Stake network</h3>
@@ -317,16 +317,16 @@ simulation is ideal (no wind, no reflections and perfectly placed microphones), 
 a straight line towards the centre. Each stake receives its own version of the sound, with the propagation delay (which
 includes the Doppler effect), attenuation inversely proportional to distance and its own noise, and runs the same
 detector. The acoustic range was set so that the drone equals the background noise at 80 m. The radio link was modelled
-with a 60 ms delay and 5 % of messages lost. Six bearings and three speeds were tested ({len(red)} runs).</p>
-<figure>{fig_red(por_vel)}<figcaption><b>Figure 4.</b> Mean warning time before the drone arrives, by speed (six
+with a 60 ms delay and 5 % of messages lost. Six bearings and three speeds were tested ({len(network)} runs).</p>
+<figure>{fig_network(by_speed)}<figcaption><b>Figure 4.</b> Mean warning time before the drone arrives, by speed (six
 bearings per bar).</figcaption></figure>
-<p>The network raised the alert in all {len(red)} runs, on average {n(np.mean(avisos))} s before arrival (between
-{n(min(avisos))} and {n(max(avisos))} s), compared with {n(np.mean(centros))} s for the central detector (between
-{n(min(centros))} and {n(max(centros))} s). The direction of arrival, estimated as the level-weighted centre of the
+<p>The network raised the alert in all {len(network)} runs, on average {n(np.mean(warnings))} s before arrival (between
+{n(min(warnings))} and {n(max(warnings))} s), compared with {n(np.mean(centrals))} s for the central detector (between
+{n(min(centrals))} and {n(max(centrals))} s). The direction of arrival, estimated as the level-weighted centre of the
 stakes that alert within the first two seconds, had a mean error of {n(np.mean(errs))}° and a maximum of
-{n(max(errs))}°. Between {min(len(r["estacas"]) for r in red)} and {max(len(r["estacas"]) for r in red)} stakes alerted
+{n(max(errs))}°. Between {min(len(r["stakes"]) for r in network)} and {max(len(r["stakes"]) for r in network)} stakes alerted
 in each run.</p>
-<figure>{t_red}<figcaption><b>Table 3.</b> Results of each run of the network simulation.</figcaption></figure>
+<figure>{t_network}<figcaption><b>Table 3.</b> Results of each run of the network simulation.</figcaption></figure>
 
 <h2>6. Limitations</h2>
 <p><b>Data.</b> Validation rests on synthetic audio and a single real recording. The “zero false alarms” result cannot
@@ -352,15 +352,14 @@ under safe conditions; and (5) to study the radio link in the presence of interf
 <p>A simple method based on the contrast between harmonics and valleys detects the sound of an FPV drone without any
 training and, in the tests carried out, without confusing it with voice, low-frequency engines or pure tones. The most
 relevant result is architectural: moving the microphones away by means of a stake network multiplied the warning time
-by {n(ganancia)} in simulation. The idea matches systems already in use at large scale, which supports its feasibility;
+by {n(gain)} in simulation. The idea matches systems already in use at large scale, which supports its feasibility;
 what this work contributes is a minimal, cheap and reproducible version whose real performance has yet to be measured
 in the field.</p>
 
 <h2>Code availability</h2>
-<p class="pie">The detector (<code>detector.py</code>), the network simulation (<code>red_estacas.py</code>) and the
+<p class="foot">The detector (<code>detector.py</code>), the network simulation (<code>stake_network.py</code>) and the
 programs that generate the measurements and this document (<code>paper/run_experiments.py</code>,
-<code>paper/build_paper.py</code>) accompany the document. Every figure can be reproduced by running them. Identifiers
-and comments in the code are in Spanish.</p>
+<code>paper/build_paper.py</code>) accompany the document. Every figure can be reproduced by running them.</p>
 
 <h2>References</h2>
 <ol class="refs">
@@ -382,11 +381,11 @@ art. 25. https://www.mdpi.com/2504-446X/10/1/25</li>
 <li>“Acoustic Drone Detection Sensor Network”, Embry-Riddle Aeronautical University.
 https://core.ac.uk/outputs/651410979</li>
 </ol>
-<p class="pie">Note: references 2 to 9 were located through an internet search in December 2026 and are cited from
+<p class="foot">Note: references 2 to 9 were located through an internet search in December 2026 and are cited from
 their summaries; they should be read in full and the data checked before any formal publication.</p>
 </body></html>
 """
-    with open(os.path.join(AQUI, "paper.html"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(HERE, "paper.html"), "w", encoding="utf-8") as fh:
         fh.write(html)
     print("Saved paper.html")
 

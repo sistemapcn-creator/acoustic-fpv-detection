@@ -1,89 +1,89 @@
 {
- "curva_snr": [
+ "snr_curve": [
   {
    "snr": -15.0,
-   "aislada": 0.0,
-   "seguimiento": 0.0
+   "isolated": 0.0,
+   "tracking": 0.0
   },
   {
    "snr": -12.5,
-   "aislada": 0.0,
-   "seguimiento": 0.0
+   "isolated": 0.0,
+   "tracking": 0.0
   },
   {
    "snr": -10.0,
-   "aislada": 0.0,
-   "seguimiento": 0.09401709401709402
+   "isolated": 0.0,
+   "tracking": 0.09401709401709402
   },
   {
    "snr": -7.5,
-   "aislada": 0.017094017094017092,
-   "seguimiento": 0.6923076923076924
+   "isolated": 0.017094017094017092,
+   "tracking": 0.6923076923076924
   },
   {
    "snr": -5.0,
-   "aislada": 0.21367521367521367,
-   "seguimiento": 0.923076923076923
+   "isolated": 0.21367521367521367,
+   "tracking": 0.923076923076923
   },
   {
    "snr": -2.5,
-   "aislada": 0.8717948717948717,
-   "seguimiento": 0.94017094017094
+   "isolated": 0.8717948717948717,
+   "tracking": 0.94017094017094
   },
   {
    "snr": 0.0,
-   "aislada": 0.9487179487179486,
-   "seguimiento": 0.9487179487179486
+   "isolated": 0.9487179487179486,
+   "tracking": 0.9487179487179486
   },
   {
    "snr": 2.5,
-   "aislada": 0.9487179487179486,
-   "seguimiento": 0.9487179487179486
+   "isolated": 0.9487179487179486,
+   "tracking": 0.9487179487179486
   },
   {
    "snr": 5.0,
-   "aislada": 0.9487179487179486,
-   "seguimiento": 0.9487179487179486
+   "isolated": 0.9487179487179486,
+   "tracking": 0.9487179487179486
   },
   {
    "snr": 7.5,
-   "aislada": 0.9487179487179486,
-   "seguimiento": 0.9487179487179486
+   "isolated": 0.9487179487179486,
+   "tracking": 0.9487179487179486
   },
   {
    "snr": 10.0,
-   "aislada": 0.9487179487179486,
-   "seguimiento": 0.9487179487179486
+   "isolated": 0.9487179487179486,
+   "tracking": 0.9487179487179486
   }
  ],
- "falsas": {
-  "ruido": {
-   "alarmas": 0,
-   "ventanas": 2399
+ "false_alarms": {
+  "noise": {
+   "alarms": 0,
+   "windows": 2399
   },
-  "voz": {
-   "alarmas": 0,
-   "ventanas": 717
+  "voice": {
+   "alarms": 0,
+   "windows": 717
   },
-  "moto": {
-   "alarmas": 0,
-   "ventanas": 717
+  "motorcycle": {
+   "alarms": 0,
+   "windows": 717
   },
-  "tono": {
-   "alarmas": 0,
-   "ventanas": 717
+  "tone": {
+   "alarms": 0,
+   "windows": 717
   }
  },
  "real": {
-  "ventanas": 47,
-  "alarmas": 40,
-  "primer_aviso": 1.0,
+  "windows": 47,
+  "alarms": 40,
+  "first_alert": 1.0,
   "f0_min": 119.11716663954482,
   "f0_max": 1384.0561678507386,
   "f0": 631.0829284408383,
-  "puntos": 22.68930077125385,
-  "hz_por_bin": 7.8125,
-  "espectro": [
+  "score": 22.68930077125385,
+  "hz_per_bin": 7.8125,
+  "spectrum": [
    -13.9,
    -17.8,
    -20.2,
@@ -598,271 +598,271 @@
    -10.8
   ]
  },
- "rumbo": [
+ "bearing": [
   {
-   "real": 0,
-   "estimado": 0.0,
+   "true": 0,
+   "estimated": 0.0,
    "error": 0.0
   },
   {
-   "real": 30,
-   "estimado": 30.173520029644333,
+   "true": 30,
+   "estimated": 30.173520029644333,
    "error": 0.17352002964432245
   },
   {
-   "real": 60,
-   "estimado": 59.82647997035567,
+   "true": 60,
+   "estimated": 59.82647997035567,
    "error": 0.17352002964432245
   },
   {
-   "real": 90,
-   "estimado": 90.37943670141898,
+   "true": 90,
+   "estimated": 90.37943670141898,
    "error": 0.37943670141896746
   },
   {
-   "real": 120,
-   "estimado": 119.8404538179981,
+   "true": 120,
+   "estimated": 119.8404538179981,
    "error": 0.15954618200191817
   },
   {
-   "real": 150,
-   "estimado": 149.82647997035568,
+   "true": 150,
+   "estimated": 149.82647997035568,
    "error": 0.17352002964432245
   },
   {
-   "real": 180,
-   "estimado": 180.38712775415095,
+   "true": 180,
+   "estimated": 180.38712775415095,
    "error": 0.3871277541509528
   },
   {
-   "real": 210,
-   "estimado": 210.17352002964432,
+   "true": 210,
+   "estimated": 210.17352002964432,
    "error": 0.17352002964432245
   },
   {
-   "real": 240,
-   "estimado": 240.49484859913863,
+   "true": 240,
+   "estimated": 240.49484859913863,
    "error": 0.4948485991386349
   },
   {
-   "real": 270,
-   "estimado": 269.6154703404155,
+   "true": 270,
+   "estimated": 269.6154703404155,
    "error": 0.38452965958447294
   },
   {
-   "real": 300,
-   "estimado": 299.9816393688493,
+   "true": 300,
+   "estimated": 299.9816393688493,
    "error": 0.01836063115069919
   },
   {
-   "real": 330,
-   "estimado": 329.96671956400485,
+   "true": 330,
+   "estimated": 329.96671956400485,
    "error": 0.0332804359951524
   }
  ],
- "red": [
+ "network": [
   {
-   "rumbo": 10.0,
-   "velocidad": 25.0,
-   "aviso_red": 21.689999999999998,
-   "aviso_centro": 6.0,
-   "error_rumbo": 1.3741537306361522,
-   "estacas": [
+   "bearing": 10.0,
+   "speed": 25.0,
+   "network_warning": 21.689999999999998,
+   "central_warning": 6.0,
+   "bearing_error": 1.3741537306361522,
+   "stakes": [
     0,
     1
    ]
   },
   {
-   "rumbo": 78.0,
-   "velocidad": 25.0,
-   "aviso_red": 21.939999999999998,
-   "aviso_centro": 6.5,
-   "error_rumbo": 0.18775231650337787,
-   "estacas": [
+   "bearing": 78.0,
+   "speed": 25.0,
+   "network_warning": 21.939999999999998,
+   "central_warning": 6.5,
+   "bearing_error": 0.18775231650337787,
+   "stakes": [
     3,
     4
    ]
   },
   {
-   "rumbo": 141.25,
-   "velocidad": 25.0,
-   "aviso_red": 22.189999999999998,
-   "aviso_centro": 5.5,
-   "error_rumbo": 2.637292271756934,
-   "estacas": [
+   "bearing": 141.25,
+   "speed": 25.0,
+   "network_warning": 22.189999999999998,
+   "central_warning": 5.5,
+   "bearing_error": 2.637292271756934,
+   "stakes": [
     5,
     6,
     7
    ]
   },
   {
-   "rumbo": 200.0,
-   "velocidad": 25.0,
-   "aviso_red": 25.189999999999998,
-   "aviso_centro": 7.75,
-   "error_rumbo": 2.4999999999999716,
-   "estacas": [
+   "bearing": 200.0,
+   "speed": 25.0,
+   "network_warning": 25.189999999999998,
+   "central_warning": 7.75,
+   "bearing_error": 2.4999999999999716,
+   "stakes": [
     8,
     9,
     10
    ]
   },
   {
-   "rumbo": 263.0,
-   "velocidad": 25.0,
-   "aviso_red": 22.189999999999998,
-   "aviso_centro": 6.0,
-   "error_rumbo": 7.0,
-   "estacas": [
+   "bearing": 263.0,
+   "speed": 25.0,
+   "network_warning": 22.189999999999998,
+   "central_warning": 6.0,
+   "bearing_error": 7.0,
+   "stakes": [
     11,
     12,
     13
    ]
   },
   {
-   "rumbo": 326.25,
-   "velocidad": 25.0,
-   "aviso_red": 21.939999999999998,
-   "aviso_centro": 4.75,
-   "error_rumbo": 1.5024686929162954,
-   "estacas": [
+   "bearing": 326.25,
+   "speed": 25.0,
+   "network_warning": 21.939999999999998,
+   "central_warning": 4.75,
+   "bearing_error": 1.5024686929162954,
+   "stakes": [
     14,
     15
    ]
   },
   {
-   "rumbo": 10.0,
-   "velocidad": 35.0,
-   "aviso_red": 15.154285714285715,
-   "aviso_centro": 3.7142857142857153,
-   "error_rumbo": 0.06468922988921122,
-   "estacas": [
+   "bearing": 10.0,
+   "speed": 35.0,
+   "network_warning": 15.154285714285715,
+   "central_warning": 3.7142857142857153,
+   "bearing_error": 0.06468922988921122,
+   "stakes": [
     0,
     1
    ]
   },
   {
-   "rumbo": 78.0,
-   "velocidad": 35.0,
-   "aviso_red": 14.154285714285715,
-   "aviso_centro": 3.4642857142857153,
-   "error_rumbo": 1.562391804959418,
-   "estacas": [
+   "bearing": 78.0,
+   "speed": 35.0,
+   "network_warning": 14.154285714285715,
+   "central_warning": 3.4642857142857153,
+   "bearing_error": 1.562391804959418,
+   "stakes": [
     3,
     4
    ]
   },
   {
-   "rumbo": 141.25,
-   "velocidad": 35.0,
-   "aviso_red": 14.404285714285715,
-   "aviso_centro": 4.464285714285715,
-   "error_rumbo": 1.9120743831717277,
-   "estacas": [
+   "bearing": 141.25,
+   "speed": 35.0,
+   "network_warning": 14.404285714285715,
+   "central_warning": 4.464285714285715,
+   "bearing_error": 1.9120743831717277,
+   "stakes": [
     5,
     6,
     7
    ]
   },
   {
-   "rumbo": 200.0,
-   "velocidad": 35.0,
-   "aviso_red": 15.154285714285715,
-   "aviso_centro": 4.714285714285715,
-   "error_rumbo": 2.5,
-   "estacas": [
+   "bearing": 200.0,
+   "speed": 35.0,
+   "network_warning": 15.154285714285715,
+   "central_warning": 4.714285714285715,
+   "bearing_error": 2.5,
+   "stakes": [
     8,
     9,
     10
    ]
   },
   {
-   "rumbo": 263.0,
-   "velocidad": 35.0,
-   "aviso_red": 15.154285714285715,
-   "aviso_centro": 2.7142857142857153,
-   "error_rumbo": 0.9711075236718898,
-   "estacas": [
+   "bearing": 263.0,
+   "speed": 35.0,
+   "network_warning": 15.154285714285715,
+   "central_warning": 2.7142857142857153,
+   "bearing_error": 0.9711075236718898,
+   "stakes": [
     11,
     12,
     13
    ]
   },
   {
-   "rumbo": 326.25,
-   "velocidad": 35.0,
-   "aviso_red": 14.654285714285715,
-   "aviso_centro": 4.214285714285715,
-   "error_rumbo": 1.4746760175708005,
-   "estacas": [
+   "bearing": 326.25,
+   "speed": 35.0,
+   "network_warning": 14.654285714285715,
+   "central_warning": 4.214285714285715,
+   "bearing_error": 1.4746760175708005,
+   "stakes": [
     14,
     15
    ]
   },
   {
-   "rumbo": 10.0,
-   "velocidad": 45.0,
-   "aviso_red": 12.190000000000001,
-   "aviso_centro": 2.75,
-   "error_rumbo": 10.0,
-   "estacas": [
+   "bearing": 10.0,
+   "speed": 45.0,
+   "network_warning": 12.190000000000001,
+   "central_warning": 2.75,
+   "bearing_error": 10.0,
+   "stakes": [
     0,
     1
    ]
   },
   {
-   "rumbo": 78.0,
-   "velocidad": 45.0,
-   "aviso_red": 10.94,
-   "aviso_centro": 3.25,
-   "error_rumbo": 2.2361524103691863,
-   "estacas": [
+   "bearing": 78.0,
+   "speed": 45.0,
+   "network_warning": 10.94,
+   "central_warning": 3.25,
+   "bearing_error": 2.2361524103691863,
+   "stakes": [
     3,
     4
    ]
   },
   {
-   "rumbo": 141.25,
-   "velocidad": 45.0,
-   "aviso_red": 11.19,
-   "aviso_centro": 2.25,
-   "error_rumbo": 2.8384505415112358,
-   "estacas": [
+   "bearing": 141.25,
+   "speed": 45.0,
+   "network_warning": 11.19,
+   "central_warning": 2.25,
+   "bearing_error": 2.8384505415112358,
+   "stakes": [
     5,
     6,
     7
    ]
   },
   {
-   "rumbo": 200.0,
-   "velocidad": 45.0,
-   "aviso_red": 11.69,
-   "aviso_centro": 2.5,
-   "error_rumbo": 2.5,
-   "estacas": [
+   "bearing": 200.0,
+   "speed": 45.0,
+   "network_warning": 11.69,
+   "central_warning": 2.5,
+   "bearing_error": 2.5,
+   "stakes": [
     8,
     9,
     10
    ]
   },
   {
-   "rumbo": 263.0,
-   "velocidad": 45.0,
-   "aviso_red": 13.440000000000001,
-   "aviso_centro": 2.0,
-   "error_rumbo": 4.4685682256956625,
-   "estacas": [
+   "bearing": 263.0,
+   "speed": 45.0,
+   "network_warning": 13.440000000000001,
+   "central_warning": 2.0,
+   "bearing_error": 4.4685682256956625,
+   "stakes": [
     11,
     12
    ]
   },
   {
-   "rumbo": 326.25,
-   "velocidad": 45.0,
-   "aviso_red": 10.94,
-   "aviso_centro": 3.25,
-   "error_rumbo": 0.03134434469529879,
-   "estacas": [
+   "bearing": 326.25,
+   "speed": 45.0,
+   "network_warning": 10.94,
+   "central_warning": 3.25,
+   "bearing_error": 0.03134434469529879,
+   "stakes": [
     14,
     15
    ]
