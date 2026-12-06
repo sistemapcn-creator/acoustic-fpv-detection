@@ -15,10 +15,13 @@ Author: Lucio Ricardo Rojas Vera
 |---|---|
 | `detector.py` | Acoustic detector (harmonic contrast, tracking, trend, and bearing with 4 microphones) |
 | `stake_network.py` | Stake-network simulation |
+| `personal_unit.py` | Personal warning unit: 20-byte LoRa message, direction light and vibration logic |
+| `docs/personal-system.md` | Design sheet for what the soldier carries: warning unit and powder launcher, with target sizes |
 | `paper/paper-acoustic-fpv-detection.pdf` | The paper |
 | `paper/run_experiments.py` | Runs the paper's measurements and writes `results.json` |
 | `paper/build_paper.py` | Builds `paper.html` from `results.json` |
 | `video/stake-network-usage.mp4` | Animation showing how the network is used |
+| `video/personal-warning-lora.mp4` | Animation of the personal warning unit and launcher in use |
 
 ## Usage
 
@@ -31,6 +34,8 @@ python detector.py mic               # listen through the microphone
 python detector.py system            # listen to what the PC is playing (Windows)
 python detector.py wav recording.wav # analyse a file
 python stake_network.py             # simulate the stake network
+python personal_unit.py selftest     # check the message format and warning logic
+python personal_unit.py demo         # drive the personal unit from the simulated network
 ```
 
 ## Main results (simulation)
@@ -41,6 +46,14 @@ python stake_network.py             # simulate the stake network
 
 The limitations are detailed in the paper. The real recording used in section 5.3 is not included in
 the repository; without it, `run_experiments.py` skips that part.
+
+## Personal system
+
+The stake network feeds a small wearable that warns one soldier by vibration and a
+direction light, and switches on the status light of an L-shaped CO2 powder launcher
+that is always fired by hand. Target carried weight is about 410 g (60 g warning unit,
+350 g launcher). These are design targets; neither device has been built.
+See [`docs/personal-system.md`](docs/personal-system.md).
 
 ## License
 

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+  <title>L-shaped CO2 powder launcher: side view with target dimensions</title>
+  <rect width="760" height="460" fill="#ffffff"/>
+  <text x="30" y="26" font-size="18" font-weight="700" fill="#1d2325">L-shaped CO2 powder launcher (design target)</text>
+
+  <!-- mounting plate -->
+  <rect x="96" y="100" width="18" height="270" rx="4" fill="#8b9499"/>
+  <!-- vertical and forward powder chambers -->
+  <rect x="114" y="90" width="90" height="180" rx="8" fill="#f2c574" stroke="#8a5a12" stroke-width="2"/>
+  <rect x="204" y="270" width="180" height="90" rx="8" fill="#f2c574" stroke="#8a5a12" stroke-width="2"/>
+  <!-- elbow with cartridge -->
+  <rect x="114" y="270" width="90" height="90" rx="8" fill="#d9dcd6" stroke="#5f6660" stroke-width="2"/>
+  <rect x="128" y="286" width="62" height="58" rx="27" fill="#8fbfe8" stroke="#1f5f9f" stroke-width="2"/>
+  <text x="159" y="320" font-size="13" font-weight="700" text-anchor="middle" fill="#0c3c6c">CO2</text>
+  <!-- burst caps -->
+  <rect x="110" y="78" width="98" height="11" rx="4" fill="#ffffff" stroke="#5f6660" stroke-width="2"/>
+  <rect x="385" y="266" width="11" height="98" rx="4" fill="#ffffff" stroke="#5f6660" stroke-width="2"/>
+  <!-- status light, ring, safety pin -->
+  <circle cx="105" cy="130" r="6" fill="#3fae5f" stroke="#1f6a35" stroke-width="1.5"/>
+  <line x1="159" y1="360" x2="159" y2="388" stroke="#b9770f" stroke-width="4"/>
+  <circle cx="159" cy="408" r="19" fill="none" stroke="#b9770f" stroke-width="5"/>
+  <rect x="190" y="366" width="40" height="9" rx="3" fill="#e24b4a"/>
+  <!-- flow arrows -->
+  <g stroke="#1d2325" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M159 72 L159 50 M152 58 L159 50 L166 58"/>
+    <path d="M408 315 L432 315 M424 308 L432 315 L424 322"/>
+  </g>
+
+  <!-- dimensions -->
+  <g stroke="#1d2325" stroke-width="1.5" fill="none">
+    <path d="M60 78 L88 78 M60 360 L88 360 M70 78 L70 360"/>
+    <path d="M65 86 L70 78 L75 86 M65 352 L70 360 L75 352"/>
+    <path d="M96 420 L96 446 M396 420 L396 446 M96 438 L396 438"/>
+    <path d="M104 433 L96 438 L104 443 M388 433 L396 438 L388 443"/>
+  </g>
+  <text x="6" y="224" font-size="14" fill="#1d2325">120 mm</text>
+  <text x="246" y="456" font-size="15" text-anchor="middle" fill="#1d2325">90 mm (40 mm wide)</text>
+
+  <!-- callouts -->
+  <g stroke="#7a8580" stroke-width="1" stroke-dasharray="4 4" fill="none">
+    <path d="M208 84 L470 76"/><path d="M204 170 L470 116"/><path d="M111 130 L470 156"/>
+    <path d="M320 276 L470 196"/><path d="M396 290 L470 236"/><path d="M190 316 L470 296"/>
+    <path d="M230 371 L470 346"/><path d="M178 410 L470 396"/>
+  </g>
+  <g font-size="15" fill="#1d2325">
+    <text x="478" y="81">Burst cap, upper outlet</text>
+    <text x="478" y="121">Powder chamber, upward</text>
+    <text x="478" y="161">Status light (LoRa alert)</text>
+    <text x="478" y="201">Powder chamber, forward</text>
+    <text x="478" y="241">Burst cap, front outlet</text>
+    <text x="478" y="301">Sealed commercial CO2 cartridge</text>
+    <text x="478" y="351">Safety pin</text>
+    <text x="478" y="401">Side pull ring (manual only)</text>
+  </g>
+  <text x="478" y="48" font-size="15" font-weight="700" fill="#8a5a12">About 350 g loaded</text>
+</svg>
