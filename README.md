@@ -57,4 +57,5 @@ See [`docs/personal-system.md`](docs/personal-system.md).
 
 ## License
 
-MIT. See `LICENSE`.
+MIT, for everything in this repository: the code, the paper, the design sheets, the
+figures and the videos. Copyright (c) 2026 Lucio Ricardo Rojas Vera. See [`LICENSE`](LICENSE).

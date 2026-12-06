@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Lucio Ricardo Rojas Vera
 """Personal warning unit: the wearable that listens to the stake network.
 
 Each stake that hears a drone sends a 20-byte LoRa message. The unit worn by the

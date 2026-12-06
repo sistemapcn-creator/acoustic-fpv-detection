@@ -11,8 +11,34 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import detector as d  # noqa: E402
+import personal_unit as pu  # noqa: E402
+import stake_network as net  # noqa: E402
 
 BLUE, ORANGE, GREY, RED = "#1f5fa8", "#c96a12", "#666", "#b3261e"
+
+
+def personal_run():
+    """First warning of the personal unit in one simulated run (drone from 60 degrees, 35 m/s)."""
+    math_angle, speed = 30.0, 35.0
+    res = net.simulate(16, 400.0, math_angle, speed, 80.0, 1)
+    facing = (90 - math_angle) % 360          # compass heading that looks at the drone
+    unit = pu.PersonalUnit()
+    for seq, (t, j, level, trend) in enumerate(res["received"]):
+        x, y = res["stakes"][j]
+        unit.receive(pu.encode(j, seq, t, x, y, level, trend))
+        s = unit.state(t, 0.0, 0.0, 0.0)
+        if s["warning"]:
+            return {"speed": speed, "true_bearing": facing, "warning": res["dur"] - t,
+                    "bearing": s["bearing"], "light_north": pu.LIGHTS[s["sector"]],
+                    "light_facing": pu.LIGHTS[unit.state(t, 0.0, 0.0, facing)["sector"]],
+                    "messages": len(res["received"])}
+    raise SystemExit("personal unit gave no warning in the reference run")
+
+
+def drawing(name):
+    """A figure kept as an SVG file in docs/img, inlined into the page."""
+    with open(os.path.join(os.path.dirname(HERE), "docs", "img", name), encoding="utf-8") as fh:
+        return fh.read()
 
 
 def n(x, dec=1):
@@ -176,6 +202,20 @@ def main():
     t_network = table(["Speed (m/s)", "True bearing (°)", "Network warning (s)", "Central warning (s)", "Bearing error (°)", "Stakes that alerted"], [
         [f"{r['speed']:g}", f"{r['bearing']:g}", n(r["network_warning"]), n(r["central_warning"]),
          n(r["bearing_error"]), len(r["stakes"])] for r in network])
+    P = personal_run()
+    t_carried = table(["Item", "Target size", "Target weight", "Worn"], [
+        ["Personal warning unit", "45 × 45 × 14 mm", "about 60 g", "wrist or chest webbing"],
+        ["L-shaped launcher", "120 × 90 × 40 mm", "about 350 g loaded", "shoulder strap or chest"],
+        ["<b>Total carried</b>", "", "<b>about 410 g</b>", ""],
+    ])
+    t_message = table(["Field", "Bytes", "Content"], [
+        ["version, flags", "1 + 1", "format version; closing / moving away"],
+        ["stake, sequence", "2 + 2", "stake identifier; message counter"],
+        ["time", "4", "milliseconds"],
+        ["x, y", "2 + 2", "stake position, decimetres east and north"],
+        ["level, trend", "2 + 2", "harmonic level and its trend, hundredths of a dB"],
+        ["CRC-16", "2", "integrity check"],
+    ])
 
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -212,8 +252,10 @@ audio the detector keeps the alarm on in more than 90 % of the windows down to a
 pure tone. On a real {n(real_sec, 0)} s recording it raised the alarm in {real["alarms"]} of {real["windows"]}
 windows, with the first warning at {n(real["first_alert"])} s. In simulation, a ring of 16 stakes at 400 m warned on
 average {n(np.mean(warnings))} s before the drone arrived, compared with {n(np.mean(centrals))} s for a single detector at
-the centre ({n(gain)} times longer). The results are preliminary: varied real recordings and field tests are still
-missing.</div>
+the centre ({n(gain)} times longer). The document also describes, as an unbuilt design concept, what one soldier would
+carry: a small warning unit that turns the network's alerts into a direction light and a vibration, and a manually
+fired launcher of harmless powder for concealment. The results are preliminary: varied real recordings and field tests
+are still missing.</div>
 
 <div class="notice"><b>Scope of this document.</b> This is a technical draft, not a peer-reviewed article. Every figure
 comes from running the code described here; validation relies on synthetic audio, a single real recording and a
@@ -248,6 +290,9 @@ cost an order of magnitude lower, using hobbyist components; it uses a method wi
 and tuned by hand; and it is intended for a small unit protecting a specific point, not for a national network. Most
 of the systems cited use classifiers trained on large collections of recordings, which will presumably perform better
 in real noise; that comparison remains to be done.</p>
+<p>Warning devices worn by the soldier also exist, almost all based on radio detection: the MyDefence Wingman [10]
+and the Ukrainian Tsukorok [11] and ZORKO [12] detectors. A radio detector cannot see a fibre-optic drone, which does
+not transmit. No fielded soldier-worn powder launcher was found in a brief search.</p>
 
 <h2>3. System concept</h2>
 <p>The system has two levels (Figure 1). Each <b>stake</b> contains a microphone, a small processor, a LoRa radio and a
@@ -328,7 +373,50 @@ stakes that alert within the first two seconds, had a mean error of {n(np.mean(e
 in each run.</p>
 <figure>{t_network}<figcaption><b>Table 3.</b> Results of each run of the network simulation.</figcaption></figure>
 
-<h2>6. Limitations</h2>
+<h2>6. Personal system (design concept)</h2>
+<p>The central receiver of section 3 protects a position. This section describes how the same alerts could reach one
+person on the move. <b>Nothing in this section has been built or tested</b>: the sizes and weights are targets to
+design towards, and only the message format and the decision logic exist, as code. The system is defensive: it warns
+and hides; it does not jam, damage or shoot down anything.</p>
+<figure>{t_carried}<figcaption><b>Table 4.</b> What one soldier would carry. Design targets, not measurements. A
+stake is planned as a 30 cm tube of about 250 g and stays in the ground.</figcaption></figure>
+<h3>6.1. Personal warning unit</h3>
+<p>The unit (Figure 5) receives the stakes' messages directly and tells the wearer three things without a screen:
+<b>where</b>, with one of eight lights that points at the drone relative to the direction the wearer is facing;
+<b>how urgent</b>, with a vibration every {n(pu.VIBRATION["steady"], 2)} s when a stake hears a drone at a steady
+level, every {n(pu.VIBRATION["closing"], 2)} s when the loudest stake reports it closing, and every
+{n(pu.VIBRATION["passed"], 2)} s once the drone has passed a stake; and <b>how reliable</b>, since an alert seen by
+two or more stakes is marked as confirmed.</p>
+<figure>{drawing("wearable.svg")}<figcaption><b>Figure 5.</b> Personal warning unit, front and side view, with target
+dimensions.</figcaption></figure>
+<p>The network knows where the drone is on the map, but the light has to point relative to the wearer's body. The unit
+therefore needs its own position (a GNSS receiver) and its own heading (a tilt-compensated magnetometer). It estimates
+the drone's position as the level-weighted centre of the stakes that alerted in the last {n(pu.WINDOW, 0)} s, computes
+the compass bearing from itself to that point and subtracts its heading. If the wearer turns, the light turns with
+them. The warning stays on for {n(pu.HOLD, 0)} s after the last message.</p>
+<figure>{t_message}<figcaption><b>Table 5.</b> The {pu.SIZE}-byte alert message implemented in
+<code>personal_unit.py</code>. Damaged or unknown-version packets are discarded.</figcaption></figure>
+<p>The logic was run against the network simulation of section 5.5 for one case: a drone at {P["speed"]:g} m/s arriving
+from a compass bearing of {P["true_bearing"]:g}°, with the wearer at the centre. The unit gave its first warning
+{n(P["warning"])} s before arrival and estimated the bearing as {n(P["bearing"], 0)}°. The light shown was
+“{P["light_north"]}” for a wearer facing north and “{P["light_facing"]}” for one facing the drone. This checks the
+arithmetic, not the hardware: the simulated unit has a perfect compass and a perfect position.</p>
+<h3>6.2. Powder launcher for concealment</h3>
+<p>An FPV pilot aims through a camera. A cloud between the camera and the target removes the aim point for a few
+seconds, which may be enough to reach cover. The launcher (Figure 6) is an L-shaped body with two powder chambers at a
+right angle, one pointing up and one pointing forward, so that the cloud forms above and in front of the wearer at the
+same time. A light cap closes each outlet and comes off when the gas is released.</p>
+<figure>{drawing("launcher.svg")}<figcaption><b>Figure 6.</b> L-shaped launcher, side view, with target
+dimensions.</figcaption></figure>
+<p>Three design decisions are fixed. <b>Firing is always manual</b>, by a side pull ring with a safety pin: the radio
+alert only switches on a status light, so a false alarm or a forged message can never empty the launcher or give away
+the position. <b>The pressurised part is bought, not built</b>: a sealed commercial CO2 cartridge of the kind used in
+life-jacket and bicycle inflators, opened by a commercial pull-to-fire inflator head, replaced after each use and never
+refilled or modified; the powder chambers are open at the outlet and hold no pressure. <b>The powder is inert</b>: a
+non-toxic mineral powder, with the choice of powder, grain size and amount left to testing, together with eye and
+breathing safety at close range.</p>
+
+<h2>7. Limitations</h2>
 <p><b>Data.</b> Validation rests on synthetic audio and a single real recording. The “zero false alarms” result cannot
 be extrapolated to a real environment.</p>
 <p><b>Acoustic range.</b> The 80 m value is an assumption. The real range depends on the drone model, wind, terrain
@@ -340,15 +428,24 @@ studied.</p>
 block the link; message repetition, frequency hopping or cable on critical stretches would have to be considered.</p>
 <p><b>Use.</b> A warning of 10 to 25 s is only useful if there is a rehearsed response (taking cover, concealment,
 triggering other measures). The system warns; it does not stop the drone.</p>
+<p><b>Personal system.</b> Neither the warning unit nor the launcher exists. The sizes and weights are estimates. The
+message carries no authentication, so a third party could inject false alerts; a real system would need it. A
+magnetometer is disturbed by nearby steel (weapon, plates) and the resulting bearing error has not been measured. With
+a single ring of stakes, “the drone passed a stake” cannot tell a drone now inside the perimeter from one leaving, and
+the unit treats it as the urgent case. For the launcher, the cartridge size, the size and duration of the cloud and
+its behaviour in wind and rain are unknown, and a plain mineral powder mostly blocks visible light, so it may not hide
+the wearer from a thermal camera.</p>
 
-<h2>7. Future work</h2>
+<h2>8. Future work</h2>
 <p>The next steps, in order of importance, are: (1) to collect real recordings of several drone models at known
 distances, together with confusable sounds, in order to measure real range and false alarms; (2) to build a physical
 stake and check that the method runs in real time on a microcontroller with the expected power consumption; (3) to
 compare the method with a trained classifier, or combine them; (4) to test the network in the field with a real drone
-under safe conditions; and (5) to study the radio link in the presence of interference.</p>
+under safe conditions; (5) to study the radio link in the presence of interference; and (6) to build the personal
+warning unit, measure its compass error when worn with equipment, and only then test, with a qualified laboratory, how
+much of a cloud a commercial cartridge can produce and whether it is safe to breathe near.</p>
 
-<h2>8. Conclusion</h2>
+<h2>9. Conclusion</h2>
 <p>A simple method based on the contrast between harmonics and valleys detects the sound of an FPV drone without any
 training and, in the tests carried out, without confusing it with voice, low-frequency engines or pure tones. The most
 relevant result is architectural: moving the microphones away by means of a stake network multiplied the warning time
@@ -358,8 +455,15 @@ in the field.</p>
 
 <h2>Code availability</h2>
 <p class="foot">The detector (<code>detector.py</code>), the network simulation (<code>stake_network.py</code>) and the
-programs that generate the measurements and this document (<code>paper/run_experiments.py</code>,
-<code>paper/build_paper.py</code>) accompany the document. Every figure can be reproduced by running them.</p>
+the personal-unit logic (<code>personal_unit.py</code>) and the programs that generate the measurements and this
+document (<code>paper/run_experiments.py</code>, <code>paper/build_paper.py</code>) are available at
+https://github.com/sistemapcn-creator/acoustic-fpv-detection. Every figure can be reproduced by running them.</p>
+
+<h2>License</h2>
+<p class="foot">Copyright © 2026 Lucio Ricardo Rojas Vera. This document, its figures and the accompanying code are
+released under the MIT License: anyone may use, copy, modify and distribute them, provided the copyright notice and
+the licence text are kept. They are provided “as is”, without warranty of any kind. The full text is in the
+<code>LICENSE</code> file of the repository.</p>
 
 <h2>References</h2>
 <ol class="refs">
@@ -380,8 +484,14 @@ https://www.armyrecognition.com/</li>
 art. 25. https://www.mdpi.com/2504-446X/10/1/25</li>
 <li>“Acoustic Drone Detection Sensor Network”, Embry-Riddle Aeronautical University.
 https://core.ac.uk/outputs/651410979</li>
+<li>Unmanned Systems Technology, “MyDefence Wingman 103 / 105” wearable drone detector.
+https://www.unmannedsystemstechnology.com/company/mydefence/wingman-103-105/</li>
+<li>Foreign Policy, article on Ukrainian drone detectors and the Tsukorok, 5 August 2024.
+https://foreignpolicy.com/2024/08/05/ukraine-russia-war-drone-detectors-jamming-tsukorok/</li>
+<li>Militarnyi, “Ukraine introduces ZORKO detector that allows FPV drone video interception”.
+https://militarnyi.com/en/news/ukraine-introduces-zorko-detector-that-allows-fpv-drone-video-interception/</li>
 </ol>
-<p class="foot">Note: references 2 to 9 were located through an internet search in December 2026 and are cited from
+<p class="foot">Note: references 2 to 12 were located through an internet search in December 2026 and are cited from
 their summaries; they should be read in full and the data checked before any formal publication.</p>
 </body></html>
 """

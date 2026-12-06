@@ -148,3 +148,9 @@ Wingman, and the Ukrainian Tsukorok, Chuika and ZORKO detectors. Radio detection
 not see fibre-optic drones, which do not transmit. This concept differs in using sound
 picked up by a network of stakes, and in adding a body-relative direction and a personal
 obscurant. No fielded soldier-worn powder launcher was found in a brief search.
+
+## License
+
+Copyright (c) 2026 Lucio Ricardo Rojas Vera. This design sheet, its figures and
+`personal_unit.py` are released under the MIT License, like the rest of the repository.
+See [`LICENSE`](../LICENSE). Provided "as is", without warranty of any kind.

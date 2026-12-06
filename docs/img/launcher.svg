@@ -38,14 +38,14 @@
 
   <!-- callouts -->
   <g stroke="#7a8580" stroke-width="1" stroke-dasharray="4 4" fill="none">
-    <path d="M208 84 L470 76"/><path d="M204 170 L470 116"/><path d="M111 130 L470 156"/>
+    <path d="M208 84 L470 76"/><path d="M111 130 L470 116"/><path d="M204 170 L470 156"/>
     <path d="M320 276 L470 196"/><path d="M396 290 L470 236"/><path d="M190 316 L470 296"/>
     <path d="M230 371 L470 346"/><path d="M178 410 L470 396"/>
   </g>
   <g font-size="15" fill="#1d2325">
     <text x="478" y="81">Burst cap, upper outlet</text>
-    <text x="478" y="121">Powder chamber, upward</text>
-    <text x="478" y="161">Status light (LoRa alert)</text>
+    <text x="478" y="121">Status light (LoRa alert)</text>
+    <text x="478" y="161">Powder chamber, upward</text>
     <text x="478" y="201">Powder chamber, forward</text>
     <text x="478" y="241">Burst cap, front outlet</text>
     <text x="478" y="301">Sealed commercial CO2 cartridge</text>
